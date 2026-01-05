@@ -1,0 +1,58 @@
+import os
+import json
+from flask import Flask, render_template_string, request, jsonify
+
+app = Flask(__name__)
+
+# Configuração do "Banco de Dados" simples em JSON
+DB_FILE = 'database.json'
+
+def init_db():
+    if not os.path.exists(DB_FILE):
+        with open(DB_FILE, 'w') as f:
+            json.dump({"messages": []}, f)
+
+def get_messages():
+    with open(DB_FILE, 'r') as f:
+        return json.load(f)['messages']
+
+def save_message(user, text):
+    data = {}
+    with open(DB_FILE, 'r') as f:
+        data = json.load(f)
+    
+    new_msg = {"user": user, "text": text}
+    data['messages'].append(new_msg)
+    
+    # Mantém apenas as últimas 100 mensagens para não sobrecarregar
+    data['messages'] = data['messages'][-100:]
+    
+    with open(DB_FILE, 'w') as f:
+        json.dump(data, f)
+
+# --- ROTAS DO SERVIDOR ---
+
+@app.route('/')
+def home():
+    # Aqui o Backend entrega o HTML que você já tem
+    return "O servidor está rodando! Integre seu index.html aqui."
+
+@app.route('/api/messages', methods=['GET'])
+def fetch_messages():
+    return jsonify(get_messages())
+
+@app.route('/api/messages', methods=['POST'])
+def post_message():
+    content = request.json
+    if content and 'user' in content and 'text' in content:
+        save_message(content['user'], content['text'])
+        return jsonify({"status": "sucesso"}), 201
+    return jsonify({"status": "erro"}), 400
+
+if __name__ == '__main__':
+    init_db()
+    print("--------------------------------------")
+    print("BACKEND PIXVIP BRASIL ATIVO")
+    print("Rodando em: http://127.0.0.1:5000")
+    print("--------------------------------------")
+    app.run(debug=True, port=5000)
