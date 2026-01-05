@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixVip Brasil - Oficial</title>
+    <style>
+        /* CONFIGURAÇÕES DE CORES E ESTILO */
+        :root {
+            --p: #00FF41; /* Verde Minecraft/Matrix */
+            --bg: #0d0d0d;
+            --card: #1a1a1a;
+            --txt: #ffffff;
+            --inter: #ff7a00; /* Laranja Banco Inter */
+            --discord: #5865F2;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--txt);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 3px solid var(--p);
+            background: linear-gradient(to bottom, #111, var(--bg));
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: var(--p);
+            margin: 0;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            letter-spacing: 4px;
+        }
+
+        /* SEÇÕES GERAIS */
+        section {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 1px solid #222;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            color: var(--p);
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-left: 5px solid var(--p);
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        /* ÁREA PIX */
+        .pix-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .qr-code {
+            max-width: 240px;
+            border: 5px solid #fff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .pix-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cpf-container {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--p);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .cpf-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.4rem;
+            color: var(--p);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* BOTÕES */
+        .btn {
+            background: var(--p);
+            color: #000;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-inter { background: var(--inter); color: white; }
+
+        /* GRID DE IPS */
+        .grid-ips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card-ip {
+            background: #000;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        code {
+            display: block;
+            background: #222;
+            padding: 12px;
+            margin: 15px 0;
+            color: var(--p);
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        /* LOBBY E CHAT SIMULADO */
+        #chat-interface { display: none; }
+        .chat-box {
+            height: 300px;
+            background: #050505;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-y: auto;
+            border: 1px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .msg {
+            background: #222;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--p);
+        }
+
+        .msg b { color: var(--p); }
+
+        input, textarea {
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #444;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PIXVIP BRASIL</h1>
+    </header>
+
+    <div class="container">
+
+        <section id="vip">
+            <h2>💎 ÁREA VIP E DOAÇÕES</h2>
+            <div class="pix-flex">
+                <img src="qrcode.png" alt="QR Code Pix" class="qr-code" onerror="this.src='https://via.placeholder.com/240x240?text=QR+CODE+AQUI'">
+                
+                <div class="pix-info">
+                    <p>Ajude o servidor a crescer! Use o QR Code ou a chave CPF abaixo:</p>
+                    <div class="cpf-container">
+                        <span class="cpf-text" id="cpf-key">865.690.675-59</span>
+                        <button class="btn btn-inter" onclick="copyText('cpf-key')">Copiar Chave Pix</button>
+                    </div>
+                    <div style="background: rgba(88, 101, 242, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid var(--discord);">
+                        <strong>⚠️ IMPORTANTE:</strong> Após pagar, envie o comprovante no privado de <span style="color:var(--discord); font-weight:bold;">.davidal.</span> no Discord para receber seu VIP.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ips">
+            <h2>🎮 COMO CONECTAR</h2>
+            <div class="grid-ips">
+                <div class="card-ip">
+                    <h3>JAVA (PC)</h3>
+                    <code id="java-ip">elitecraftbr.blazebr.xyz</code>
+                    <button class="btn" onclick="copyText('java-ip')">Copiar IP Java</button>
+                </div>
+                <div class="card-ip">
+                    <h3>BEDROCK (CELULAR)</h3>
+                    <code id="bed-ip">sd-br5.blazebr.com</code>
+                    <p>Porta: <strong>26071</strong></p>
+                    <button class="btn" onclick="copyText('bed-ip')">Copiar IP Bedrock</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="lobby">
+            <h2>💬 LOBBY DA COMUNIDADE</h2>
+            
+            <div id="login-form">
+                <p>Identifique-se para entrar na área de discussão:</p>
+                <input type="text" id="nick" placeholder="Seu Nickname">
+                <input type="email" id="email" placeholder="Seu E-mail">
+                <button class="btn" onclick="entrarNoLobby()">Entrar no Lobby</button>
+            </div>
+
+            <div id="chat-interface">
+                <div class="chat-box" id="chat-window">
+                    <div class="msg"><b>Sistema:</b> Bem-vindo ao lobby, <span id="display-nick"></span>!</div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="chat-input" placeholder="Escreva sua mensagem..." style="margin:0;">
+                    <button class="btn" style="width: 120px;" onclick="enviarMensagem()">Enviar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="suporte">
+            <h2>📩 SUPORTE TÉCNICO</h2>
+            <p>Envie sua dúvida diretamente para <strong>Craft.lofc@gmail.com</strong>:</p>
+            <form action="https://formspree.io/f/mqakpzoz" method="POST">
+                <input type="email" name="email" placeholder="Seu e-mail para resposta" required>
+                <textarea name="message" placeholder="Como podemos te ajudar?" required></textarea>
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 PixVip Brasil | Desenvolvido para a comunidade.
+    </footer>
+
+    <script>
+        // Função para copiar texto
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Copiado: " + text);
+        }
+
+        // Lógica do Lobby
+        let nomeUsuario = "";
+
+        function entrarNoLobby() {
+            const nick = document.getElementById('nick').value;
+            const mail = document.getElementById('email').value;
+
+            if (nick && mail) {
+                nomeUsuario = nick;
+                document.getElementById('display-nick').innerText = nick;
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('chat-interface').style.display = 'block';
+            } else {
+                alert("Por favor, preencha o Nick e o E-mail.");
+            }
+        }
+
+        function enviarMensagem() {
+            const input = document.getElementById('chat-input');
+            const texto = input.value;
+
+            if (texto.trim() !== "") {
+                const chatWindow = document.getElementById('chat-window');
+                const novaMsg = document.createElement('div');
+                novaMsg.className = 'msg';
+                novaMsg.innerHTML = `<b>${nomeUsuario}:</b> ${texto}`;
+                chatWindow.appendChild(novaMsg);
+                
+                // Rolar para baixo
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+                input.value = "";
+            }
+        }
+
+        // Enviar com a tecla Enter
+        document.getElementById('chat-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') enviarMensagem();
+        });
+    </script>
+</body>
+</html>
